@@ -1,4 +1,13 @@
+
 import { BuildingOffice2Icon, EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline'
+
+const config ={
+  title : "Get in touch",
+  description : "Proin volutpat consequat porttitor cras nullam gravida at. Orci molestie a eu arcu. Sed ut tincidunt",
+  address : " 545 Mavis Island Chicago, IL 99191" ,
+  phone : "+1 (555) 234-5678",
+  email : "hello@example.com"
+}
 
 export default function Contact() {
   return (
@@ -43,11 +52,10 @@ export default function Contact() {
               </div>
             </div>
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl dark:text-white">
-              Get in touch
+              {config.title}
             </h2>
             <p className="mt-6 text-lg/8 text-gray-600 dark:text-gray-400">
-              Proin volutpat consequat porttitor cras nullam gravida at. Orci molestie a eu arcu. Sed ut tincidunt
-              integer elementum id sem. Arcu sed malesuada et magna.
+              {config.description}
             </p>
             <dl className="mt-10 space-y-4 text-base/7 text-gray-600 dark:text-gray-300">
               <div className="flex gap-x-4">
@@ -56,9 +64,7 @@ export default function Contact() {
                   <BuildingOffice2Icon aria-hidden="true" className="h-7 w-6 text-gray-400" />
                 </dt>
                 <dd>
-                  545 Mavis Island
-                  <br />
-                  Chicago, IL 99191
+                 {config.address}
                 </dd>
               </div>
               <div className="flex gap-x-4">
@@ -68,7 +74,7 @@ export default function Contact() {
                 </dt>
                 <dd>
                   <a href="tel:+1 (555) 234-5678" className="hover:text-gray-900 dark:hover:text-white">
-                    +1 (555) 234-5678
+                    {config.phone}
                   </a>
                 </dd>
               </div>
@@ -78,14 +84,16 @@ export default function Contact() {
                   <EnvelopeIcon aria-hidden="true" className="h-7 w-6 text-gray-400" />
                 </dt>
                 <dd>
-                  <a href="mailto:hello@example.com" className="hover:text-gray-900 dark:hover:text-white">
-                    hello@example.com
+                  <a className="hover:text-gray-900 dark:hover:text-white">
+                    {config.email}
                   </a>
                 </dd>
               </div>
             </dl>
           </div>
         </div>
+
+        
         <form action="#" method="POST" className="px-6 pt-20 pb-24 sm:pb-32 lg:px-8 lg:py-48">
           <div className="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
             <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
