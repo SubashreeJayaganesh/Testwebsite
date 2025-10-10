@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React, { useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
@@ -12,77 +12,81 @@ const navigation = [
   { name: "Pricings", href: "/pricings" },
 ];
 
+const extras = [
+  { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Careers", href: "/careers" },
+  { name: "Follow Us", href: "/follow-us" },
+];
+
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <div className="bg-white dark:bg-gray-900">
+    <div>
       <header className="absolute inset-x-0 top-0 z-50">
         <nav
           aria-label="Global"
-          className="flex items-center justify-between p-6 lg:px-8"
+          className="flex items-center justify-between p-6 lg:px-8 bg-transparent"
         >
-          <div className="flex lg:flex-1">
-            <a href="#" className="-m-1.5 p-1.5">
+          {/* Left: Logo */}
+          <div className="flex flex-1">
+            <a href="/" className="-m-1.5 p-1.5">
               <span className="sr-only">Your Company</span>
-              <img
-                alt=""
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
+              {/* <img
+                alt="Logo"
+                src="../public/KSD.jpg"
                 className="h-8 w-auto dark:hidden"
-              />
+              /> */}
               <img
-                alt=""
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                alt="Logo"
+                src="KSD.jpg"
                 className="h-8 w-auto not-dark:hidden"
               />
             </a>
           </div>
-          <div className="flex lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-500 dark:text-gray-400"
-            >
-              <span className="sr-only">Open main menu</span>
-              <Bars3Icon aria-hidden="true" className="size-6" />
-            </button>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
+
+          {/* Center: Navigation (Desktop Only) */}
+          <div className="hidden lg:flex lg:flex-1 lg:justify-center lg:gap-x-10">
             {navigation.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="text-sm/6 font-semibold text-gray-900 dark:text-white"
+                className="text-sm font-semibold text-gray-900 dark:text-white hover:text-indigo-600"
               >
                 {item.name}
               </a>
             ))}
           </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <a
-              href="#"
-              className="text-sm/6 font-semibold text-gray-900 dark:text-white"
+
+          {/* Right: Hamburger Icon (Always visible) */}
+          <div className="flex justify-end lg:flex-1">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
             >
-              Log in <span aria-hidden="true">&rarr;</span>
-            </a>
+              <span className="sr-only">Open main menu</span>
+              <Bars3Icon aria-hidden="true" className="w-6 h-6" />
+            </button>
           </div>
         </nav>
-        <Dialog
-          open={mobileMenuOpen}
-          onClose={setMobileMenuOpen}
-          className="lg:hidden"
-        >
-          <div className="fixed inset-0 z-50" />
-          <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 dark:bg-gray-900 dark:sm:ring-gray-100/10">
+
+        {/* Mobile Menu Drawer */}
+        <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen}>
+          <div className="fixed inset-0 z-40 bg-black/20" />{" "}
+          {/* semi-transparent backdrop */}
+          <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full sm:max-w-sm bg-gray-900 p-6 overflow-y-auto">
+            {/* Header inside Drawer */}
             <div className="flex items-center justify-between">
-              <a href="#" className="-m-1.5 p-1.5">
+              <a href="/" className="-m-1.5 p-1.5">
                 <span className="sr-only">Your Company</span>
                 <img
-                  alt=""
+                  alt="Logo"
                   src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
                   className="h-8 w-auto dark:hidden"
                 />
                 <img
-                  alt=""
+                  alt="Logo"
                   src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
                   className="h-8 w-auto not-dark:hidden"
                 />
@@ -90,32 +94,40 @@ const Header = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="-m-2.5 rounded-md p-2.5 text-gray-700 dark:text-gray-400"
+                className="rounded-md p-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
               >
                 <span className="sr-only">Close menu</span>
-                <XMarkIcon aria-hidden="true" className="size-6" />
+                <XMarkIcon aria-hidden="true" className="w-6 h-6" />
               </button>
             </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-gray-500/10 dark:divide-gray-500/25">
-                <div className="space-y-2 py-6">
+
+            {/* Navigation List */}
+            <div className="mt-8 flow-root">
+              <div className="-my-6 divide-y divide-gray-200 dark:divide-gray-700">
+                {/* Main Nav — only on small screens */}
+                <div className="space-y-4 py-6 lg:hidden">
                   {navigation.map((item) => (
                     <a
                       key={item.name}
                       href={item.href}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5"
+                      className="block rounded-lg px-3 py-2 text-base font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-gray-800"
                     >
                       {item.name}
                     </a>
                   ))}
                 </div>
-                <div className="py-6">
-                  <a
-                    href="#"
-                    className="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5"
-                  >
-                    Log in
-                  </a>
+
+                {/* Extras — visible on all devices inside drawer */}
+                <div className="space-y-4 py-6">
+                  {extras.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-base font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-gray-800"
+                    >
+                      {item.name}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -126,4 +138,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default Header; 
